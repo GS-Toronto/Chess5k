@@ -1,6 +1,6 @@
 {
-  "name": "Chess Tactics Trainer",
-  "short_name": "Chess Tactics",
+  "name": "Chess 5K",
+  "short_name": "Chess 5K",
   "description": "Train your chess tactics with 5000 puzzles",
   "start_url": "/",
   "display": "standalone",

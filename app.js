@@ -128,18 +128,27 @@ function renderBoard() {
     const board = document.getElementById('chessboard');
     board.innerHTML = '';
     
+    // Determine if we should flip the board (black's perspective)
+    const flipBoard = currentPuzzle && currentPuzzle.toMove === 'b';
+    
     for (let row = 0; row < 8; row++) {
         for (let col = 0; col < 8; col++) {
+            // Flip coordinates if showing black's perspective
+            const displayRow = flipBoard ? 7 - row : row;
+            const displayCol = flipBoard ? 7 - col : col;
+            
             const square = document.createElement('div');
             square.className = 'square';
-            square.className += (row + col) % 2 === 0 ? ' light' : ' dark';
+            square.className += (displayRow + displayCol) % 2 === 0 ? ' light' : ' dark';
             square.dataset.row = row;
             square.dataset.col = col;
             
             const piece = currentBoard[row][col];
             if (piece) {
-                square.textContent = PIECES[piece];
-                square.style.color = piece === piece.toUpperCase() ? '#fff' : '#000';
+                const pieceSpan = document.createElement('span');
+                pieceSpan.textContent = PIECES[piece];
+                pieceSpan.className = piece === piece.toUpperCase() ? 'white-piece' : 'black-piece';
+                square.appendChild(pieceSpan);
             }
             
             square.addEventListener('click', () => handleSquareClick(row, col));
@@ -299,7 +308,7 @@ document.getElementById('skipBtn').addEventListener('click', () => {
     }
 });
 
-document.getElementById('resetBtn').addEventListener('click', () => {
+document.getElementById('retryBtn').addEventListener('click', () => {
     if (currentPuzzle) {
         currentBoard = fenToBoard(currentPuzzle.fen);
         moveHistory = [];
