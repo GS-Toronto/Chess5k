@@ -131,15 +131,14 @@ function renderBoard() {
     // Determine if we should flip the board (black's perspective)
     const flipBoard = currentPuzzle && currentPuzzle.toMove === 'b';
     
+    // Create all squares first
+    const squares = [];
+    
     for (let row = 0; row < 8; row++) {
         for (let col = 0; col < 8; col++) {
-            // Flip coordinates if showing black's perspective
-            const displayRow = flipBoard ? 7 - row : row;
-            const displayCol = flipBoard ? 7 - col : col;
-            
             const square = document.createElement('div');
             square.className = 'square';
-            square.className += (displayRow + displayCol) % 2 === 0 ? ' light' : ' dark';
+            square.className += (row + col) % 2 === 0 ? ' light' : ' dark';
             square.dataset.row = row;
             square.dataset.col = col;
             
@@ -152,9 +151,17 @@ function renderBoard() {
             }
             
             square.addEventListener('click', () => handleSquareClick(row, col));
-            board.appendChild(square);
+            squares.push(square);
         }
     }
+    
+    // If flipping for black's perspective, reverse the order
+    if (flipBoard) {
+        squares.reverse();
+    }
+    
+    // Add squares to board in correct order
+    squares.forEach(square => board.appendChild(square));
 }
 
 // Handle square click
